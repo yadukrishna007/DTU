@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Twin — Sign Up</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav aria-label="Primary navigation">
+        <div class="brand">
+          <div class="logo-icon" aria-hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20M2 12h20" stroke="#021025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="label muted">Profile</div>
+            <div class="title">#Char Name</div>
+          </div>
+        </div>
+        <div class="nav-actions" role="menubar">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" style="padding:4rem 2rem;">
+        <div class="hero-text">
+          <h1 id="hero-heading">Create Your Account<br><span class="gradient-text">Join the Digital Twin Universe</span></h1>
+          <p class="hero-sub">Sign up to manage your twins, access analytics, and explore all platform features.</p>
+
+          <aside class="twin-card signup-card" aria-hidden>
+            <h2 style="margin-bottom:1rem;font-size:1.5rem;font-weight:700;text-align:center;">Sign Up</h2>
+            <p style="margin-bottom:1.5rem;color:var(--muted);font-size:.9rem;text-align:center;">
+                Join the Digital Twin Universe and manage your twins seamlessly.
+            </p>
+
+            <form style="display:flex;flex-direction:column;gap:1rem">
+                <input type="text" placeholder="Full Name" required class="form-input">
+                <input type="email" placeholder="Email" required class="form-input">
+                <input type="password" placeholder="Password" required class="form-input">
+                <button type="submit" class="btn btn-primary" style="padding:.75rem 1rem;font-size:1rem;">Sign Up</button>
+                <p style="text-align:center;color:var(--muted);font-size:.85rem;">
+                  Already have an account? <a href="login.html" style="color:var(--accent-1);font-weight:600;">Login</a>
+                </p>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bg-blob blob-a" aria-hidden></div>
+  <div class="bg-blob blob-b" aria-hidden></div>
+  <div class="dot-field" aria-hidden></div>
+</body>
+</html>

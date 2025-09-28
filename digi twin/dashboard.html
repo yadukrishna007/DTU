@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Twin — Dashboard</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="styles.css"> <!-- reuse the same CSS -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER (same as index.html) -->
+    <header>
+      <nav aria-label="Primary navigation">
+        <div class="brand">
+          <div class="logo-icon" aria-hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20M2 12h20" stroke="#021025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="label muted">Profile</div>
+            <div class="title">#Char Name</div>
+          </div>
+        </div>
+
+        <div class="nav-actions" role="menubar">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="twins.html">Twins</a>
+          <a href="analytics.html">Analytics</a>
+          <a href="settings.html">Settings</a>
+          <button class="btn btn-primary" aria-label="Sign in" onclick="window.location.href='signup.html'">Sign in</button>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <h1 id="welcomeUser">Welcome to your Dashboard</h1>
+          <p class="hero-sub">Here you can view KPIs, monitor live twins, and track system performance.</p>
+        </div>
+      </section>
+
+      <!-- Twin Summary -->
+      <section style="margin:2rem 0;">
+        <aside class="twin-card">
+          <div class="meta">
+            <div>
+              <div class="muted" style="font-size:.82rem">Your Twin</div>
+              <div id="twinName" style="font-weight:700">Loading...</div>
+            </div>
+            <div id="twinStatus" class="muted">Checking...</div>
+          </div>
+
+          <div class="twin-grid">
+            <div class="tile"><div class="muted">Temp</div><div id="twinTemp" style="font-weight:700">--</div></div>
+            <div class="tile"><div class="muted">Load</div><div id="twinLoad" style="font-weight:700">--</div></div>
+            <div class="tile"><div class="muted">Throughput</div><div id="twinThroughput" style="font-weight:700">--</div></div>
+            <div class="tile"><div class="muted">Health</div><div id="twinHealth" style="font-weight:700">--</div></div>
+          </div>
+          <div style="display:flex;gap:.9rem;margin-top:1rem">
+            <button class="btn" style="background:var(--glass);">Inspect Data</button>
+            <button class="btn btn-primary" onclick="window.location.href='chat.html'">
+              Open Twin
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- KPI Section -->
+      <section style="margin:2rem 0;">
+        <h2>Key Performance Indicators</h2>
+        <div class="features" style="margin-top:1rem;">
+          <div class="feature"><div class="muted">Connections</div><div style="font-weight:700">3 Active</div></div>
+          <div class="feature"><div class="muted">Uptime</div><div style="font-weight:700">99.9%</div></div>
+          <div class="feature"><div class="muted">Alerts</div><div style="font-weight:700;color:tomato">2 Issues</div></div>
+          <div class="feature"><div class="muted">Performance</div><div style="font-weight:700;color:limegreen">Stable</div></div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section style="margin:2rem 0;">
+        <h2>Recent Activity</h2>
+        <ul id="activityLog" style="margin-top:1rem;display:flex;flex-direction:column;gap:.8rem;list-style:none;padding:0"></ul>
+      </section>
+    </main>
+    <!-- FOOTER (same as index.html) -->
+    <footer>
+      <p>© <script>document.write(new Date().getFullYear())</script> Digital Twin Unit. All rights reserved.</p>
+      <div style="margin-top:.5rem"><a href="/privacy">Privacy</a> • <a href="/terms">Terms</a></div>
+    </footer>
+  </div>
+
+  <!-- BACKGROUND ELEMENTS (same as index.html) -->
+  <div class="bg-blob blob-a"></div>
+  <div class="bg-blob blob-b"></div>
+  <div class="dot-field"></div>
+  <script src="auth.js" defer></script>
+<script src="script.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // requireAuth();
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) return;
+
+    // Welcome message
+    const welcomeEl = document.getElementById("welcomeUser");
+    if (welcomeEl) welcomeEl.innerText = `Welcome back, ${user.name || "User"}`;
+
+    // Load twin (redirect if none exists)
+    let twin = JSON.parse(localStorage.getItem(`twin_${user.email}`));
+    if (!twin) {
+      window.location.href = "create.html";
+      return;
+    }
+    document.getElementById("openTwinBtn").onclick = () => {
+      window.location.href = "chat.html";
+    };
+    // Fill twin data
+    const mapping = {
+      twinName: twin.name,
+      twinStatus: twin.status,
+      twinTemp: twin.temp,
+      twinLoad: twin.load,
+      twinThroughput: twin.throughput,
+      twinHealth: twin.health
+    };
+    Object.entries(mapping).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = val;
+    });
+
+    // Recent activity
+    const logs = [
+      "Twin recalibrated at 09:45 AM",
+      "Alert: High load detected yesterday",
+      "New simulation executed (Energy Model)",
+      "Twin synced successfully at 11:20 PM",
+      "Analytics report generated"
+    ];
+    const list = document.getElementById("activityLog");
+    if (list) {
+      logs.forEach(log => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div style="padding:1rem;background:var(--glass);border-radius:10px;">${log}</div>`;
+        list.appendChild(li);
+      });
+    }
+  });
+</script>
+
+  </body>
+</html>

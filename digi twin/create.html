@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Twin — Create Twin</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <nav aria-label="Primary navigation">
+        <div class="brand">
+          <div class="logo-icon" aria-hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20M2 12h20" stroke="#021025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="label muted">Profile</div>
+            <div class="title">#Char Name</div>
+          </div>
+        </div>
+
+        <div class="nav-actions" role="menubar">
+          <a href="dashboard.html" role="menuitem">Dashboard</a>
+          <a href="twins.html" role="menuitem">Twins</a>
+          <a href="analytics.html" role="menuitem">Analytics</a>
+          <a href="settings.html" role="menuitem">Settings</a>
+          <button class="btn btn-primary" aria-label="Sign in" onclick="window.location.href='signup.html'">Sign in</button>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-controls="mobilePanel" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MOBILE PANEL -->
+    <aside id="mobilePanel" class="mobile-panel" aria-hidden="true">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="logo-icon" style="width:40px;height:40px;border-radius:10px"></div>
+          <div>
+            <div class="muted" style="font-size:.72rem">PROJECT</div>
+            <div style="font-weight:700">DIGITAL TWIN</div>
+          </div>
+        </div>
+        <button id="closePanel" aria-label="Close menu" style="background:transparent;border:0;color:var(--muted);font-weight:700">Close</button>
+      </div>
+      <nav style="margin-top:1.1rem;display:flex;flex-direction:column;gap:.8rem">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="twins.html">Twins</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="settings.html">Settings</a>
+        <a href="docs.html" class="cta">Docs</a>
+        <a href="create.html" class="cta primary">Create Twin</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-text">
+          <h1 id="hero-heading">Create a New Twin<br><span class="gradient-text">Your Next Digital Universe</span></h1>
+          <p class="hero-sub">Fill in the details below to create a new Digital Twin. Monitor, simulate, and evolve your virtual model in real-time.</p>
+
+          <div class="cta-row">
+            <a class="cta primary" href="dashboard.html">Go to Dashboard →</a>
+            <a class="cta" href="twins.html">All Twins</a>
+            <a class="cta" href="docs.html">Documentation</a>
+          </div>
+
+          <div class="features" aria-hidden>
+            <div class="feature"><div class="muted">Realtime</div><div style="font-weight:700">Monitoring</div></div>
+            <div class="feature"><div class="muted">Simulation</div><div style="font-weight:700">Physics</div></div>
+            <div class="feature"><div class="muted">Secure</div><div style="font-weight:700">IAM</div></div>
+            <div class="feature"><div class="muted">Scale</div><div style="font-weight:700">Cloud</div></div>
+          </div>
+        </div>
+
+        <aside class="twin-card" aria-hidden>
+          <div class="meta">
+            <div>
+              <div class="muted" style="font-size:.82rem">New Twin</div>
+              <div style="font-weight:700">Create & Configure</div>
+            </div>
+            <div class="muted">Draft • Ready</div>
+          </div>
+
+          <div class="twin-grid">
+            <div class="tile"><div class="muted" style="font-size:.78rem">Name</div><input type="text" placeholder="Twin Name" style="width:100%;padding:.3rem;border-radius:6px;border:none;background:rgba(255,255,255,0.05);color:var(--text)"></div>
+            <div class="tile"><div class="muted" style="font-size:.78rem">Type</div><input type="text" placeholder="Factory / Device / Asset" style="width:100%;padding:.3rem;border-radius:6px;border:none;background:rgba(255,255,255,0.05);color:var(--text)"></div>
+            <div class="tile"><div class="muted" style="font-size:.78rem">Location</div><input type="text" placeholder="Building / Floor / Section" style="width:100%;padding:.3rem;border-radius:6px;border:none;background:rgba(255,255,255,0.05);color:var(--text)"></div>
+            <div class="tile"><div class="muted" style="font-size:.78rem">Initial Load</div><input type="number" placeholder="%" style="width:100%;padding:.3rem;border-radius:6px;border:none;background:rgba(255,255,255,0.05);color:var(--text)"></div>
+          </div>
+
+          <div style="display:flex;gap:.9rem;margin-top:1rem">
+            <button class="btn" style="background:var(--glass);">Create Twin</button>
+            <button class="btn" style="border:1px solid rgba(255,255,255,0.06);">Reset</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <p>© <script>document.write(new Date().getFullYear())</script> Digital Twin Unit. All rights reserved.</p>
+        <div style="margin-top:.5rem"><a href="/privacy">Privacy</a> • <a href="/terms">Terms</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- BACKGROUND -->
+  <div class="bg-blob blob-a" aria-hidden></div>
+  <div class="bg-blob blob-b" aria-hidden></div>
+  <div class="dot-field" aria-hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
